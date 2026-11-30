@@ -15,8 +15,10 @@ worth, with a farm plan for each one.
 
 ## The board
 
-`board.json` — 360 rows, the whole watchlist, each with an implied value
-and a farm plan. Top of the board (snapshot 2026-12-01):
+Running `main.ts` writes `board.json` — 360 rows, the whole watchlist,
+each with an implied value and a farm plan. The board is a generated
+output, not a committed file: the entry carries its code, not tables of
+answers worked out ahead. Top of the board (snapshot 2026-12-01):
 
 | # | Protocol | Category | TVL | Implied value |
 |---|----------|----------|-----|---------------|
@@ -52,7 +54,7 @@ watchlist TVL is $16.5B; combined implied launch value is $31.5B.
   second feature, stay active across weeks, watch only official channels.
 
 The full method, the exclusion counts and the comparables table are in
-`dossier.json`.
+the generated `dossier.json` (run `node main.ts --out .` to produce it).
 
 ## Files
 
@@ -66,13 +68,16 @@ The full method, the exclusion counts and the comparables table are in
   prefers a mounted snapshot (`/input/snapshot.json`,
   `/input/protocols.json`, or the first `*.json` under `/input`) and
   falls back to this bundled file.
-- `board.json` — the 360-row watchlist.
+- `board.json` — the 360-row watchlist. Generated, not committed: run
+  `node main.ts --out .` to produce it.
 - `dossier.json` — method, totals, exclusion counts, comparables, top 10.
-- `dashboard/index.html` — the static dashboard. Renders with no
-  network: the board data is embedded in the page. Board table with
-  search / category / chain / TVL filters and sorting, a detail view for
-  every protocol (hash `#/protocol/<slug>`), and a filtered view
-  (`#/filter?...`).
+  Generated, not committed: run `node main.ts --out .` to produce it.
+- `dashboard/index.html` — the static dashboard, committed as the page
+  `main.ts` generates from the bundled snapshot, so it is exactly what a
+  run produces. Renders with no network: the board data is embedded in
+  the page. Board table with search / category / chain / TVL filters and
+  sorting, a detail view for every protocol (hash `#/protocol/<slug>`),
+  and a filtered view (`#/filter?...`).
 - `screenshots/` — the board, a protocol detail view and a filtered view.
 - `vendor/` — see below.
 
@@ -92,7 +97,10 @@ node main.ts --out .        # regenerate board.json, dossier.json, dashboard/
 node main.ts --out /output  # grade-time layout (writes to /output)
 ```
 
-Requires Node.js 22.18 or later. No dependencies to install.
+`board.json` and `dossier.json` are generated outputs and are not
+committed; `dashboard/index.html` is committed and regenerates
+byte-identically from the bundled snapshot. Requires Node.js 22.18 or
+later. No dependencies to install.
 
 ## Screenshots
 

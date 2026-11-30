@@ -28,7 +28,8 @@
 //
 // Usage: node main.ts [--out <dir>]
 //   Out dir defaults to /output when it exists (the grader's sandbox),
-//   otherwise ./out. With --out . it rewrites the committed artifacts.
+//   otherwise ./out. With --out . it writes the generated artifacts
+//   (board.json, dossier.json, dashboard/index.html) into this directory.
 
 import { existsSync, mkdirSync, readdirSync, readFileSync, writeFileSync } from "node:fs";
 import { dirname, join } from "node:path";
